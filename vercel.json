@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!olympus/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
