@@ -1,0 +1,207 @@
+.olympus-lab{padding:clamp(20px,5vw,80px);background:#09070d;color:#f0ebf5;min-height:0}.olympus-stage{min-height:clamp(380px,65vh,720px);display:flex;align-items:center;padding:clamp(24px,6vw,90px);border:1px solid #5a397b;border-radius:24px;background:linear-gradient(90deg,#09070df5,#17102070),url('/assets/olimpo/olimpo-cover.webp') center/cover,radial-gradient(ellipse at right,#59308a,#171020 65%);overflow:hidden}.olympus-intro{max-width:700px;display:grid;gap:20px}.olympus-intro h2{font-size:clamp(3rem,8vw,8rem);line-height:.95;margin:0;color:white}.olympus-intro em{color:#d7b8ff}.olympus-intro span,.olympus-intro small{color:#d7b8ff;letter-spacing:.1em}.olympus-intro p{font-size:clamp(1.1rem,2vw,1.5rem);color:#f0ebf5}.olympus-intro button,.olympus-bar button{background:#763aff;color:white;border:1px solid #d7b8ff;border-radius:100px;padding:14px 24px;cursor:pointer;width:fit-content;font:inherit}.olympus-intro a{color:#d7b8ff}.olympus-overlay{position:fixed;inset:0;z-index:2147483000;background:#171020;display:flex;flex-direction:column;height:100dvh;color:white}.olympus-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;flex:none}.olympus-bar strong{font-size:clamp(.7rem,2vw,1rem);letter-spacing:.08em}.olympus-bar button{padding:8px 14px;font-size:.85rem}.olympus-overlay iframe{width:100%;flex:1;min-height:0;border:0;background:#171020}
+/* =========================================
+   OLYMPUS LAB — AAA GAME COVER
+========================================= */
+
+.olympus-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    padding: clamp(20px, 3vw, 45px);
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(9, 7, 13, 0.95) 0%,
+            rgba(9, 7, 13, 0.35) 16%,
+            transparent 35%
+        ),
+        url('/assets/olimpo/olimpo-cover.webp');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    border: 1px solid rgba(183, 77, 255, 0.35);
+    border-radius: 24px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 80px rgba(118, 58, 255, 0.12);
+}
+
+/* Centralizar os controles abaixo da arte */
+
+.olympus-intro {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+/* A própria capa já possui esses textos */
+
+.olympus-intro > span,
+.olympus-intro > h2,
+.olympus-intro > p:not([role="status"]) {
+    display: none;
+}
+
+/* Botão estilo lançamento de videogame */
+
+.olympus-intro button {
+    padding: 17px 38px;
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    background: linear-gradient(
+        135deg,
+        #763aff,
+        #a83de0
+    );
+
+    border: 1px solid #d7b8ff;
+
+    box-shadow:
+        0 0 25px rgba(118, 58, 255, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.olympus-intro button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 40px rgba(183, 77, 255, 0.7);
+}
+
+.olympus-intro small {
+    color: #f0ebf5;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+}
+
+/* Conquista desbloqueada */
+
+.olympus-intro [role="status"] {
+    color: #e8cb92;
+    font-size: 1rem;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .olympus-stage {
+        aspect-ratio: auto;
+        min-height: 340px;
+        background-size: 100% auto;
+        background-position: center top;
+        background-color: #09070d;
+        border-radius: 16px;
+        padding: 20px 12px;
+    }
+
+    .olympus-intro button {
+        font-size: 0.95rem;
+        padding: 14px 25px;
+    }
+
+    .olympus-intro small {
+        font-size: 0.65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .olympus-intro button {
+        transition: none;
+    }
+
+    .olympus-intro button:hover {
+        transform: none;
+    }
+}
+/* =========================================
+   OLYMPUS LAB — CINEMATIC IMMERSIVE MODE
+========================================= */
+
+/* Ocultar elementos externos ao laboratório */
+
+body:is(.olympus-immersive, .olympus-playing) :is(
+    .site-header,
+    .site-navbar,
+    .site-nav,
+    .navbar,
+    .header-logo,
+    .header-brand,
+    .language-switcher,
+    .language-toggle,
+    .assistant-widget,
+    .assistant-trigger,
+    .assistant-launcher,
+    .aura-widget,
+    .aura-trigger,
+    .side-navigation,
+    .side-nav
+) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Transição suave */
+
+:is(
+    .site-header,
+    .site-navbar,
+    .site-nav,
+    .navbar,
+    .header-logo,
+    .header-brand,
+    .language-switcher,
+    .language-toggle,
+    .assistant-widget,
+    .assistant-trigger,
+    .assistant-launcher,
+    .aura-widget,
+    .aura-trigger,
+    .side-navigation,
+    .side-nav
+) {
+    transition-property: opacity, visibility;
+    transition-duration: 0.4s;
+    transition-timing-function: ease;
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    :is(
+        .site-header,
+        .site-navbar,
+        .site-nav,
+        .navbar,
+        .header-logo,
+        .header-brand,
+        .language-switcher,
+        .language-toggle,
+        .assistant-widget,
+        .assistant-trigger,
+        .assistant-launcher,
+        .aura-widget,
+        .aura-trigger,
+        .side-navigation,
+        .side-nav
+    ) {
+        transition-duration: 0s !important;
+    }
+}

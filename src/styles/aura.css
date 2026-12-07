@@ -1,0 +1,1264 @@
+
+/* ==============================================
+   AIWEBSTUDIO
+   AURA — CREATIVE INTELLIGENCE
+   NEO-CLASSICAL CRYSTAL INTERFACE V1.0
+============================================== */
+
+.aura-widget {
+  --aura-black: #09070d;
+  --aura-violet: #763aff;
+  --aura-crystal: #b74dff;
+  --aura-lavender: #d7c0ef;
+  --aura-gold: #c9a46b;
+  --aura-white: #f5efff;
+
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 1200;
+
+  color: var(--aura-white);
+}
+
+.aura-widget *,
+.aura-widget *::before,
+.aura-widget *::after {
+  box-sizing: border-box;
+}
+
+/* ==============================================
+   01 — BOTAO FLUTUANTE
+============================================== */
+
+.aura-trigger {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-height: 62px;
+  padding: 5px 20px 5px 5px;
+
+  color: #fff;
+
+  border: 1px solid rgba(183, 77, 255, 0.48);
+  border-radius: 100px;
+
+  background: linear-gradient(
+    115deg,
+    #241334,
+    #120c1c 55%,
+    #09070d
+  );
+
+  box-shadow:
+    0 0 20px rgba(118, 58, 255, 0.16),
+    0 8px 28px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.aura-trigger:hover {
+  transform: translateY(-3px);
+
+  border-color: #c084fc;
+
+  box-shadow:
+    0 0 25px rgba(183, 77, 255, 0.32),
+    0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.aura-trigger__avatar {
+  position: relative;
+
+  display: block;
+
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.aura-trigger__avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  border: 1px solid #d7c0ef;
+
+  box-shadow:
+    0 0 12px rgba(183, 77, 255, 0.55);
+}
+
+.aura-trigger__status {
+  position: absolute;
+
+  right: 1px;
+  bottom: 2px;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+  border: 2px solid #160e20;
+
+  background: #39d995;
+}
+
+.aura-trigger__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.aura-trigger__identity strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+}
+
+.aura-trigger__identity small {
+  color: #c6b6d7;
+  font-size: 0.72rem;
+}
+
+.aura-trigger__icon {
+  width: 17px;
+  height: 17px;
+  color: #d7c0ef;
+}
+
+/* ==============================================
+   02 — JANELA PRINCIPAL
+============================================== */
+
+.aura-panel {
+  position: absolute;
+
+  right: 0;
+  bottom: calc(100% + 16px);
+
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+
+  width: min(790px, calc(100vw - 52px));
+  height: min(610px, calc(100dvh - 130px));
+
+  border-radius: 24px;
+  border: 1px solid rgba(192, 132, 252, 0.65);
+
+  background-color: #100a19;
+  background-position: center;
+  background-size: cover;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  box-shadow:
+    0 0 40px rgba(118, 58, 255, 0.18),
+    0 25px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  transform-origin: bottom right;
+
+  animation: aura-panel-enter 0.45s
+    cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aura-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reflexo superior */
+
+.aura-panel::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e9c8ff,
+    transparent
+  );
+
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ==============================================
+   03 — PERSONAGEM
+============================================== */
+
+.aura-persona {
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.aura-persona__portrait {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: 48% 20%;
+
+  animation: aura-portrait-enter 0.8s ease both;
+}
+
+@keyframes aura-portrait-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.aura-persona__overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 55%,
+      rgba(9, 7, 13, 0.22) 75%,
+      #100a19 100%
+    ),
+    linear-gradient(
+      0deg,
+      #09070d 0%,
+      rgba(9, 7, 13, 0.45) 18%,
+      transparent 48%
+    );
+
+  pointer-events: none;
+}
+
+.aura-persona__signature {
+  position: absolute;
+
+  left: 24px;
+  right: 18px;
+  bottom: 25px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aura-persona__signature > span {
+  color: #d7c0ef;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+}
+
+.aura-persona__signature strong {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1;
+
+  color: #f5efff;
+}
+
+.aura-persona__signature small {
+  font-size: 0.55rem;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  color: #d7c0ef;
+}
+
+/* ==============================================
+   04 — AREA DE CONVERSA
+============================================== */
+
+.aura-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 24px 24px 20px 14px;
+}
+
+/* HEADER */
+
+.aura-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid
+    rgba(215, 192, 239, 0.12);
+}
+
+.aura-header__avatar {
+  display: none;
+}
+
+.aura-header__identity {
+  flex: 1;
+}
+
+.aura-header__identity h3 {
+  margin: 0 0 4px;
+
+  color: #fff;
+
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+}
+
+.aura-header__identity p {
+  margin: 0 0 10px;
+
+  color: #c4acd9;
+  font-size: 0.85rem;
+}
+
+.aura-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 0.7rem;
+  color: #bdb3c9;
+}
+
+.aura-status i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+  background: #39d995;
+
+  box-shadow: 0 0 8px
+    rgba(57, 217, 149, 0.4);
+}
+
+/* FECHAR */
+
+.aura-close {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(215, 192, 239, 0.18);
+
+  background: rgba(215, 192, 239, 0.04);
+  color: #d7c0ef;
+
+  font-size: 1.5rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.aura-close:hover {
+  background: rgba(183, 77, 255, 0.18);
+  color: #fff;
+}
+
+/* ==============================================
+   05 — MENSAGENS
+============================================== */
+
+.aura-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 18px 5px 18px 0;
+
+  scrollbar-width: thin;
+  scrollbar-color: #654184 transparent;
+}
+
+.aura-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.aura-body::-webkit-scrollbar-thumb {
+  background: #654184;
+  border-radius: 20px;
+}
+
+.aura-message {
+  position: relative;
+
+  padding: 16px 18px;
+
+  border-radius: 5px 17px 17px 17px;
+  border: 1px solid rgba(215, 192, 239, 0.13);
+
+  background: linear-gradient(
+    135deg,
+    rgba(60, 39, 85, 0.72),
+    rgba(26, 19, 40, 0.94)
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  animation: aura-message-enter 0.35s ease both;
+}
+
+.aura-message__author {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #d7b3ff;
+
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+.aura-message p {
+  margin: 0;
+
+  color: #f1edf5;
+
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.aura-message p + p {
+  margin-top: 10px;
+}
+
+.aura-message--success {
+  border-color: rgba(183, 77, 255, 0.35);
+}
+
+@keyframes aura-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================================
+   06 — OPCOES DE ATENDIMENTO
+============================================== */
+
+.aura-section-label {
+  display: block;
+
+  color: #bca7d2;
+
+  font-size: 0.65rem;
+  font-weight: 500;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aura-options,
+.aura-followup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.aura-options > .aura-section-label {
+  margin-bottom: 3px;
+}
+
+.aura-option {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 11px 15px;
+
+  text-align: left;
+
+  color: #eee7f5;
+  font-size: 0.82rem;
+  line-height: 1.5;
+
+  border: 1px solid rgba(215, 192, 239, 0.18);
+  border-radius: 30px;
+
+  background: linear-gradient(
+    110deg,
+    rgba(52, 33, 75, 0.48),
+    rgba(15, 11, 23, 0.85)
+  );
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.aura-option:hover,
+.aura-option.is-selected {
+  color: #fff;
+
+  border-color: rgba(183, 77, 255, 0.75);
+
+  background: linear-gradient(
+    110deg,
+    rgba(118, 58, 255, 0.24),
+    rgba(32, 17, 49, 0.94)
+  );
+
+  box-shadow:
+    inset 0 0 14px rgba(183, 77, 255, 0.06),
+    0 0 12px rgba(118, 58, 255, 0.1);
+}
+
+.aura-option__diamond {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #c084fc;
+
+  transform: rotate(45deg);
+
+  background: rgba(183, 77, 255, 0.2);
+}
+
+.aura-option.is-selected .aura-option__diamond {
+  background: #d7c0ef;
+
+  box-shadow: 0 0 8px #b74dff;
+}
+
+.aura-option__arrow {
+  margin-left: auto;
+  color: #d7c0ef;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+
+  transition: transform 0.25s ease;
+}
+
+.aura-option:hover .aura-option__arrow {
+  transform: translateX(3px);
+}
+
+/* ==============================================
+   07 — CAMPO DE MENSAGEM
+============================================== */
+
+.aura-composer {
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid
+    rgba(215, 192, 239, 0.12);
+}
+
+.aura-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 10px 8px 15px;
+
+  border: 1px solid rgba(183, 77, 255, 0.4);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    110deg,
+    #1c132b,
+    #170e24
+  );
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.aura-input:focus-within {
+  border-color: #c084fc;
+
+  box-shadow:
+    0 0 18px rgba(118, 58, 255, 0.18);
+}
+
+.aura-input textarea {
+  flex: 1;
+
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+
+  padding: 8px 0;
+
+  border: none;
+  outline: none;
+  resize: none;
+
+  background: transparent;
+
+  color: #f5efff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.aura-input textarea::placeholder {
+  color: #a697b6;
+}
+
+.aura-send {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(183, 77, 255, 0.6);
+
+  background: linear-gradient(
+    145deg,
+    #763aff,
+    #421878
+  );
+
+  color: #fff;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 0 16px rgba(118, 58, 255, 0.35);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.aura-send svg {
+  width: 19px;
+  height: 19px;
+}
+
+.aura-send:hover {
+  transform: scale(1.06);
+
+  box-shadow:
+    0 0 22px rgba(183, 77, 255, 0.55);
+}
+
+/* ==============================================
+   08 — RODAPE DO CHAT
+============================================== */
+
+.aura-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  color: #a99ab9;
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+
+.aura-reset {
+  flex-shrink: 0;
+
+  border: none;
+  padding: 4px 0;
+
+  background: transparent;
+
+  color: #d7c0ef;
+  font-size: 0.68rem;
+
+  cursor: pointer;
+}
+
+.aura-reset:hover {
+  color: #fff;
+}
+
+.aura-widget button:focus-visible,
+.aura-widget a:focus-visible {
+  outline: 2px solid #d7c0ef;
+  outline-offset: 3px;
+}
+
+/* ==============================================
+   09 — TABLET E MOBILE
+============================================== */
+
+@media (max-width: 700px) {
+
+  .aura-widget {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .aura-trigger {
+    min-height: 54px;
+    padding: 4px 14px 4px 4px;
+    gap: 10px;
+  }
+
+  .aura-trigger__avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .aura-trigger__identity strong {
+    font-size: 0.8rem;
+  }
+
+  .aura-trigger__identity small {
+    font-size: 0.65rem;
+  }
+
+  .aura-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 150px minmax(0, 1fr);
+
+    width: min(440px, calc(100vw - 32px));
+    height: min(680px, calc(100dvh - 110px));
+
+    bottom: calc(100% + 12px);
+
+    border-radius: 20px;
+  }
+
+  .aura-persona__portrait {
+    object-position: center 23%;
+  }
+
+  .aura-persona__overlay {
+    background: linear-gradient(
+      0deg,
+      #100a19,
+      rgba(9, 7, 13, 0.08) 65%,
+      transparent
+    );
+  }
+
+  .aura-persona__signature {
+    display: none;
+  }
+
+  .aura-content {
+    padding: 12px 16px 15px;
+  }
+
+  .aura-header {
+    align-items: center;
+    padding-bottom: 12px;
+  }
+
+  .aura-header__avatar {
+    display: block;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .aura-header__identity h3 {
+    font-size: 1.15rem;
+  }
+
+  .aura-header__identity p {
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+  }
+
+  .aura-status {
+    font-size: 0.65rem;
+  }
+
+  .aura-body {
+    padding-top: 12px;
+    gap: 12px;
+  }
+
+  .aura-message {
+    padding: 13px 15px;
+  }
+
+  .aura-message p {
+    font-size: 0.82rem;
+  }
+
+  .aura-composer {
+    padding-top: 10px;
+  }
+
+  .aura-input textarea {
+    font-size: 16px;
+  }
+}
+
+/* TELAS BAIXAS */
+
+@media (max-width: 700px) and (max-height: 650px) {
+
+  .aura-panel {
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .aura-persona {
+    display: none;
+  }
+}
+
+/* ==============================================
+   10 — ACESSIBILIDADE E PERFORMANCE
+============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aura-widget *,
+  .aura-widget *::before,
+  .aura-widget *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==============================================
+   AURA V1.1
+   CONVERSATION & DISCOVERY REFINEMENT
+============================================== */
+
+/* JANELA UM POUCO MAIS ALTA */
+
+.aura-panel {
+  height: min(700px, calc(100dvh - 130px));
+}
+
+/* HEADER MAIS COMPACTO */
+
+.aura-content {
+  padding-top: 18px;
+}
+
+.aura-header {
+  padding-bottom: 12px;
+}
+
+.aura-header__identity h3 {
+  font-size: 1.5rem;
+}
+
+.aura-header__identity p {
+  margin-bottom: 5px;
+}
+
+/* AREA DE CONVERSA */
+
+.aura-body {
+  gap: 14px;
+  padding-top: 14px;
+  padding-bottom: 12px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #9b65d1 #1a1025;
+}
+
+.aura-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.aura-body::-webkit-scrollbar-track {
+  background: #1a1025;
+  border-radius: 10px;
+}
+
+.aura-body::-webkit-scrollbar-thumb {
+  background: #9b65d1;
+  border-radius: 10px;
+}
+
+/* BOAS-VINDAS MAIS COMPACTAS */
+
+.aura-message--welcome {
+  padding: 12px 15px;
+}
+
+.aura-message--welcome p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.aura-message--welcome .aura-message__author {
+  margin-bottom: 5px;
+}
+
+/* TITULO DAS SUGESTOES */
+
+.aura-options-heading {
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+
+  margin: 4px 0 6px;
+}
+
+.aura-options-heading h4 {
+  margin: 0;
+
+  color: #f5efff;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.aura-options-heading > span {
+  color: #c8a4ed;
+
+  font-size: 0.65rem;
+  letter-spacing: 0.03em;
+}
+
+/* OPCOES EM DUAS COLUNAS */
+
+.aura-body > .aura-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aura-body > .aura-options > .aura-option {
+  min-height: 62px;
+  padding: 12px;
+
+  border-radius: 12px;
+
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  align-items: center;
+
+  background: linear-gradient(
+    135deg,
+    rgba(70, 40, 105, 0.45),
+    rgba(18, 12, 28, 0.95)
+  );
+}
+
+.aura-body > .aura-options > .aura-option:hover,
+.aura-body > .aura-options > .aura-option.is-selected {
+  border-color: #b74dff;
+
+  background: linear-gradient(
+    135deg,
+    rgba(118, 58, 255, 0.28),
+    rgba(32, 17, 49, 0.95)
+  );
+}
+
+.aura-body > .aura-options .aura-option__arrow {
+  font-size: 0.9rem;
+}
+
+/* INDICADOR DE SCROLL */
+
+.aura-scroll-hint {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  width: 100%;
+  padding: 8px 0;
+
+  border: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(118, 58, 255, 0.12),
+    transparent
+  );
+
+  color: #d7b3ff;
+
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+}
+
+.aura-scroll-hint svg {
+  width: 16px;
+  height: 16px;
+
+  animation: aura-scroll-indicator 1.8s ease-in-out infinite;
+}
+
+.aura-scroll-hint:hover {
+  color: #fff;
+}
+
+@keyframes aura-scroll-indicator {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+/* COMPOSER MAIS COMPACTO */
+
+.aura-composer {
+  padding-top: 10px;
+  gap: 8px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .aura-panel {
+    height: min(740px, calc(100dvh - 110px));
+    grid-template-rows: 110px minmax(0, 1fr);
+  }
+
+  .aura-body > .aura-options > .aura-option {
+    min-height: 56px;
+    font-size: 0.75rem;
+    padding: 10px;
+  }
+
+  .aura-options-heading h4 {
+    font-size: 0.9rem;
+  }
+
+  .aura-scroll-hint {
+    padding: 6px 0;
+  }
+}
+
+@media (max-width: 700px) and (max-height: 650px) {
+  .aura-panel {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 360px) {
+  .aura-body > .aura-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-scroll-hint svg {
+    animation: none;
+  }
+}
+
+
+/* AURA V2.1 — Cinematic Farewell. Import after aura.css. */
+.aura-panel.is-completed {
+  display: block;
+  width: min(960px, calc(100vw - 52px));
+  height: auto;
+  max-height: calc(100dvh - 125px);
+  overflow: hidden;
+  background: #100b18;
+}
+.aura-success {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 127px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #795394 transparent;
+  background: #100b18;
+}
+.aura-success__visual {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: clamp(180px, calc(100dvh - 345px), 540px);
+  background: #09070d;
+  overflow: hidden;
+}
+.aura-success__video {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+.aura-success__brand, .aura-success__close, .aura-success__play {
+  position: absolute;
+  z-index: 2;
+  color: #f5efff;
+  background: rgba(9,7,13,.8);
+  border: 1px solid rgba(215,192,239,.3);
+}
+.aura-success__brand { top: 12px; left: 12px; padding: 8px 12px; border-radius: 10px; display: grid; gap: 3px; pointer-events: none; }
+.aura-success__brand strong { font-size: .8rem; letter-spacing: .25em; }
+.aura-success__brand span { font-size: .62rem; color: #d7c0ef; }
+.aura-success__close { top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
+.aura-success__play { top: 50%; left: 50%; transform: translate(-50%,-50%); padding: 12px 20px; border-radius: 30px; cursor: pointer; }
+.aura-success__content { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 24px 18px; gap: 8px; background: radial-gradient(ellipse at top, #241535, #100b18 75%); }
+.aura-success__eyebrow { color: #c9a46b; font-size: .65rem; letter-spacing: .2em; }
+.aura-success__content h2 { margin: 0; color: #f5efff; font: 400 clamp(1.3rem, 2.6vw, 2rem)/1.2 Georgia, serif; animation: aura-farewell-reveal .65s ease both; }
+.aura-typing { position: relative; width: 100%; max-width: 740px; margin: 0; color: #ded4e8; font-size: .9rem; line-height: 1.55; }
+.aura-typing__reserve { visibility: hidden; display: block; }
+.aura-typing__live { position: absolute; inset: 0; }
+.aura-typing__cursor { display: inline-block; width: 2px; height: .9em; margin-left: 2px; background: #c9a4ef; animation: aura-farewell-blink .8s step-end infinite; }
+.aura-success__signature { color: #bca7d2; font-size: .72rem; font-style: italic; animation: aura-farewell-reveal .6s .3s both; }
+.aura-success__actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; width: 100%; padding-top: 8px; animation: aura-farewell-reveal .6s .5s both; }
+.aura-success__actions button, .aura-success__actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 16px; border: 1px solid #795394; border-radius: 30px; background: transparent; color: #d7c0ef; font-size: .78rem; text-decoration: none; cursor: pointer; }
+.aura-success__actions .is-primary { background: linear-gradient(120deg,#40245e,#21132f); color: #fff; }
+.aura-success__actions button:hover, .aura-success__actions a:hover { border-color: #c084fc; background: #38214c; }
+@keyframes aura-farewell-reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes aura-farewell-blink { 50% { opacity: 0; } }
+@media (max-width:700px) {
+  .aura-panel.is-completed { width: min(540px,calc(100vw - 32px)); max-height: calc(100dvh - 110px - env(safe-area-inset-bottom,0px)); }
+  .aura-success { max-height: calc(100dvh - 112px - env(safe-area-inset-bottom,0px)); }
+  .aura-success__visual { height: auto; aspect-ratio: 16/9; }
+  .aura-success__video { position: absolute; inset: 0; }
+  .aura-success__content { padding: 12px 14px 16px; }
+  .aura-success__actions button, .aura-success__actions a { flex: 1 1 140px; }
+  .aura-success__brand { top: 6px; left: 6px; padding: 5px 8px; }
+  .aura-success__close { top: 6px; right: 6px; }
+}
+@media (prefers-reduced-motion:reduce) { .aura-success *, .aura-success *::before, .aura-success *::after { animation: none !important; transition: none !important; } }
+
+/* ==============================================
+   AURA V2.2 — UNIFORM CINEMATIC BACKGROUND
+============================================== */
+
+.aura-panel.is-completed,
+.aura-success,
+.aura-success__visual,
+.aura-success__content {
+  background: #171020 !important;
+}
+
+/* Preserva o enquadramento completo do vídeo */
+
+.aura-success__video {
+  background: transparent !important;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Remove o degradê escuro sobre o vídeo */
+
+.aura-success__overlay {
+  background: none !important;
+}
+
+/* Harmoniza a identidade visual */
+
+.aura-success__brand {
+  background: rgba(23, 16, 32, 0.85);
+}
+
+.aura-success__close {
+  background: rgba(23, 16, 32, 0.85);
+}
